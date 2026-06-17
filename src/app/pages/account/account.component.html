@@ -1,0 +1,121 @@
+@if (auth.isLoggedIn) {
+  <section class="section">
+    <div class="container account-layout">
+      <aside class="account-nav">
+        <div class="profile-summary">
+          <img [src]="auth.user()?.avatar || fallbackAvatar" alt="Profile" />
+          <div>
+            <strong>{{ auth.user()?.firstName }} {{ auth.user()?.lastName }}</strong>
+            <p class="text-muted">{{ auth.user()?.email }}</p>
+          </div>
+        </div>
+        <nav>
+          <button [class.active]="tab === 'profile'" (click)="tab = 'profile'">Profile</button>
+          <button [class.active]="tab === 'orders'" (click)="tab = 'orders'">Orders</button>
+          <button [class.active]="tab === 'addresses'" (click)="tab = 'addresses'">Addresses</button>
+          <button [class.active]="tab === 'wishlist'" (click)="tab = 'wishlist'">Wishlist</button>
+        </nav>
+        <button class="btn btn-outline btn-sm logout-btn" (click)="logout()">Log out</button>
+      </aside>
+
+      <div class="account-content">
+        @if (tab === 'profile') {
+          <h2>Profile details</h2>
+          <form class="profile-form" (submit)="saveProfile($event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First name</label>
+                <input id="firstName" class="form-control" [(ngModel)]="profileForm.firstName" name="firstName" />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last name</label>
+                <input id="lastName" class="form-control" [(ngModel)]="profileForm.lastName" name="lastName" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" class="form-control" [(ngModel)]="profileForm.email" name="email" type="email" />
+            </div>
+            @if (saved) {
+              <p class="saved-msg">Profile updated.</p>
+            }
+            <button type="submit" class="btn btn-dark">Save changes</button>
+          </form>
+        }
+
+        @if (tab === 'orders') {
+          <h2>Order history</h2>
+          <div class="orders-list">
+            @for (order of orders; track order.id) {
+              <div class="order-card">
+                <div class="order-head">
+                  <div>
+                    <strong>Order #{{ order.id }}</strong>
+                    <p class="text-muted">{{ order.date }}</p>
+                  </div>
+                  <span class="status" [class]="order.status.toLowerCase()">{{ order.status }}</span>
+                </div>
+                <div class="order-items">
+                  @for (item of order.items; track item.product.id) {
+                    <img [src]="item.product.images[0]" [alt]="item.product.name" />
+                  }
+                </div>
+                <div class="order-foot">
+                  <span class="text-muted">{{ order.items.length }} items</span>
+                  <strong>\${{ order.total.toFixed(2) }}</strong>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        @if (tab === 'addresses') {
+          <h2>Saved addresses</h2>
+          @if (auth.user()?.addresses?.length) {
+            <div class="address-grid">
+              @for (addr of auth.user()?.addresses; track addr.street) {
+                <div class="address-card">
+                  <strong>{{ addr.fullName }}</strong>
+                  <p class="text-muted">{{ addr.street }}</p>
+                  <p class="text-muted">{{ addr.city }}, {{ addr.state }} {{ addr.zip }}</p>
+                  <p class="text-muted">{{ addr.country }}</p>
+                  <p class="text-muted">{{ addr.phone }}</p>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="text-muted">No saved addresses yet. They'll appear here after checkout.</p>
+          }
+        }
+
+        @if (tab === 'wishlist') {
+          <h2>Wishlist</h2>
+          @if (wishlist.items().length) {
+            <div class="mini-grid">
+              @for (p of wishlist.items(); track p.id) {
+                <a [routerLink]="['/product', p.slug]" class="mini-card">
+                  <img [src]="p.images[0]" [alt]="p.name" />
+                  <span>{{ p.name }}</span>
+                  <strong>\${{ p.price.toFixed(2) }}</strong>
+                </a>
+              }
+            </div>
+          } @else {
+            <p class="text-muted">Nothing saved yet. <a routerLink="/">Browse products</a> and tap the heart icon.</p>
+          }
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="guest-section">
+    <div class="container guest-card">
+      <h1>Sign in to view your account</h1>
+      <p class="text-muted">Track orders, manage your wishlist, and save addresses for faster checkout.</p>
+      <div class="guest-actions">
+        <a routerLink="/login" class="btn btn-primary">Sign in</a>
+        <a routerLink="/signup" class="btn btn-outline">Create account</a>
+      </div>
+    </div>
+  </section>
+}

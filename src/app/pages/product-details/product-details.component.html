@@ -1,0 +1,155 @@
+@if (product) {
+  <section class="pd-section">
+    <div class="container">
+      <p class="breadcrumb">
+        <a routerLink="/">Home</a> / <a [routerLink]="['/category', product.category]">{{ product.category }}</a> / <span>{{ product.name }}</span>
+      </p>
+
+      <div class="pd-layout">
+        <div class="gallery">
+          <div class="main-image">
+            <img [src]="activeImage" [alt]="product.name" />
+            @if (product.discountPercent) {
+              <span class="tag tag-accent">-{{ product.discountPercent }}%</span>
+            }
+          </div>
+          @if (product.images.length > 1) {
+            <div class="thumbs">
+              @for (img of product.images; track img) {
+                <button class="thumb" [class.active]="img === activeImage" (click)="activeImage = img">
+                  <img [src]="img" [alt]="product.name" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="info">
+          <p class="cat text-muted">{{ product.category }}</p>
+          <h1>{{ product.name }}</h1>
+
+          <div class="rating-row">
+            <app-star-rating [rating]="product.rating" [reviewCount]="product.reviewCount" />
+            <span class="stock text-muted" [class.low]="product.stock < 15">
+              {{ product.stock > 0 ? product.stock + ' in stock' : 'Out of stock' }}
+            </span>
+          </div>
+
+          <div class="price-row">
+            <span class="price">\${{ product.price.toFixed(2) }}</span>
+            @if (product.oldPrice) {
+              <span class="old-price">\${{ product.oldPrice.toFixed(2) }}</span>
+            }
+          </div>
+
+          <p class="desc">{{ product.shortDescription }}</p>
+
+          @if (product.colors?.length) {
+            <div class="option-block">
+              <span class="option-label">Color</span>
+              <div class="swatches">
+                @for (color of product.colors; track color) {
+                  <button
+                    class="swatch"
+                    [style.background]="color"
+                    [class.active]="selectedColor === color"
+                    (click)="selectedColor = color"
+                    [attr.aria-label]="'Select color'"
+                  ></button>
+                }
+              </div>
+            </div>
+          }
+
+          @if (product.sizes?.length) {
+            <div class="option-block">
+              <span class="option-label">Size</span>
+              <div class="sizes">
+                @for (size of product.sizes; track size) {
+                  <button class="size-btn" [class.active]="selectedSize === size" (click)="selectedSize = size">
+                    {{ size }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <div class="option-block">
+            <span class="option-label">Quantity</span>
+            <div class="qty-stepper">
+              <button (click)="decrementQty()" aria-label="Decrease quantity">−</button>
+              <span>{{ quantity }}</span>
+              <button (click)="incrementQty()" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" (click)="onAddToCart()">Add to cart — \${{ (product.price * quantity).toFixed(2) }}</button>
+            <button class="icon-btn-lg" [class.active]="wishlist.isWishlisted(product.id)" (click)="wishlist.toggle(product)" aria-label="Toggle wishlist">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2 5 5.4 5c2 0 3.3 1 4.6 2.7C11.3 6 12.6 5 14.6 5 18 5 19.6 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+            </button>
+          </div>
+
+          @if (added) {
+            <p class="added-msg">Added to your cart.</p>
+          }
+
+          <div class="meta-row">
+            <span>✓ Free shipping over $75</span>
+            <span>✓ 30-day returns</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs-section">
+        <div class="tabs-nav">
+          <button [class.active]="activeTab === 'description'" (click)="activeTab = 'description'">Description</button>
+          <button [class.active]="activeTab === 'specs'" (click)="activeTab = 'specs'">Specifications</button>
+          <button [class.active]="activeTab === 'reviews'" (click)="activeTab = 'reviews'">Reviews ({{ product.reviewCount }})</button>
+        </div>
+        <div class="tabs-body">
+          @if (activeTab === 'description') {
+            <p>{{ product.description }}</p>
+          }
+          @if (activeTab === 'specs') {
+            @if (product.specs?.length) {
+              <table class="specs-table">
+                @for (spec of product.specs; track spec.label) {
+                  <tr>
+                    <td class="spec-label">{{ spec.label }}</td>
+                    <td>{{ spec.value }}</td>
+                  </tr>
+                }
+              </table>
+            } @else {
+              <p class="text-muted">No specifications listed for this product.</p>
+            }
+          }
+          @if (activeTab === 'reviews') {
+            <div class="reviews-summary">
+              <app-star-rating [rating]="product.rating" [showCount]="false" />
+              <span>{{ product.rating }} out of 5 — based on {{ product.reviewCount }} reviews</span>
+            </div>
+            <p class="text-muted">Detailed reviews aren't available in this preview catalog yet.</p>
+          }
+        </div>
+      </div>
+
+      @if (related.length) {
+        <div class="related-section">
+          <h2>You may also like</h2>
+          <div class="product-grid">
+            @for (p of related; track p.id) {
+              <app-product-card [product]="p" />
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+} @else {
+  <div class="container not-found-inline">
+    <p>Product not found.</p>
+    <a routerLink="/" class="btn btn-outline">Back to shop</a>
+  </div>
+}

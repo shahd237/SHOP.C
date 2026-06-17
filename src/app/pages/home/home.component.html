@@ -1,0 +1,133 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">New season, considered picks</span>
+      <h1>FIND CLOTHES <br />THAT MATCHES YOUR STYLE.</h1>
+      <p class="text-muted">
+        Audio, footwear, bags, watches, gaming, and apparel — selected for how they hold up,
+        not just how they photograph.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/category/audio" class="btn btn-primary">Shop audio</a>
+        <a routerLink="/category/apparel" class="btn btn-outline">Shop apparel</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80" alt="Featured headphones" class="art-main" />
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Featured sneaker" class="art-float" />
+    </div>
+  </div>
+</section>
+
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Shop by category</h2>
+      <a routerLink="/category/audio" class="text-muted view-all">View all →</a>
+    </div>
+    <div class="cat-grid">
+      @for (cat of categories; track cat.id) {
+        <a [routerLink]="['/category', cat.slug]" class="cat-tile">
+          <img [src]="cat.image" [alt]="cat.name" loading="lazy" />
+          <div class="cat-overlay">
+            <h3>{{ cat.name }}</h3>
+            <span>{{ cat.productCount }} products</span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+@if (searchQuery) {
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Results for "{{ searchQuery }}"</h2>
+        <span class="text-muted">{{ searchResults.length }} found</span>
+      </div>
+      @if (searchResults.length) {
+        <div class="product-grid">
+          @for (p of searchResults; track p.id) {
+            <app-product-card [product]="p" />
+          }
+        </div>
+      } @else {
+        <p class="text-muted">No products match that search. Try a different term.</p>
+      }
+    </div>
+  </section>
+} @else {
+  <section class="section featured-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured products</h2>
+        <a routerLink="/category/audio" class="text-muted view-all">View all →</a>
+      </div>
+      <div class="product-grid">
+        @for (p of featured; track p.id) {
+          <app-product-card [product]="p" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="promo-banner">
+    <div class="container promo-inner">
+      <div class="promo-text">
+        <span class="eyebrow">Limited run</span>
+        <h2>Up to 28% off select audio gear</h2>
+        <p class="text-muted">Studio headphones, true wireless earbuds, and portable speakers — while stock lasts.</p>
+        <a routerLink="/category/audio" class="btn btn-dark">Shop the sale</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=700&q=80" alt="Audio sale" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>New arrivals</h2>
+        <a routerLink="/category/footwear" class="text-muted view-all">View all →</a>
+      </div>
+      <div class="product-grid">
+        @for (p of newArrivals; track p.id) {
+          <app-product-card [product]="p" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section trust-section">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" width="26" height="26"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>
+        <div>
+          <h4>Free shipping</h4>
+          <p class="text-muted">On every order over $75</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/><path d="M9 12l2 2 4-4"/></svg>
+        <div>
+          <h4>30-day returns</h4>
+          <p class="text-muted">No questions, full refund</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="11" width="18" height="10" rx="1"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        <div>
+          <h4>Secure checkout</h4>
+          <p class="text-muted">Encrypted payment processing</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+        <div>
+          <h4>Quality checked</h4>
+          <p class="text-muted">Every item, every time</p>
+        </div>
+      </div>
+    </div>
+  </section>
+}

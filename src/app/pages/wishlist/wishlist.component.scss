@@ -1,0 +1,43 @@
+.page-head {
+  margin-bottom: 28px;
+}
+
+.page-head h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.empty-state svg {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  margin-bottom: 20px;
+}
+
+.empty-state h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

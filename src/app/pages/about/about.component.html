@@ -1,0 +1,80 @@
+<section class="about-hero">
+  <div class="container about-hero-inner">
+    <div>
+      <span class="eyebrow">Our story</span>
+      <h1>We buy things to keep, not to replace.</h1>
+      <p class="text-muted">
+        ShopHub started in 2019 with a simple complaint: most "good" products are designed
+        to be upgraded, not used. We sell the other kind — things you keep for years, not seasons.
+      </p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=80" alt="ShopHub team at work" />
+  </div>
+</section>
+
+<section class="section stats-section">
+  <div class="container stats-grid">
+    <div class="stat">
+      <strong>2019</strong>
+      <span class="text-muted">Founded</span>
+    </div>
+    <div class="stat">
+      <strong>32+</strong>
+      <span class="text-muted">Products curated</span>
+    </div>
+    <div class="stat">
+      <strong>40k+</strong>
+      <span class="text-muted">Orders shipped</span>
+    </div>
+    <div class="stat">
+      <strong>4.6/5</strong>
+      <span class="text-muted">Average rating</span>
+    </div>
+  </div>
+</section>
+
+<section class="section values-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>What we look for before we sell anything</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>Built to last</h3>
+        <p class="text-muted">If a product can't survive daily use for years, it doesn't make the catalog — no exceptions for good marketing photos.</p>
+      </div>
+      <div class="value-card">
+        <h3>Honest pricing</h3>
+        <p class="text-muted">No inflated "original" prices designed to make a discount look bigger than it is.</p>
+      </div>
+      <div class="value-card">
+        <h3>Real materials</h3>
+        <p class="text-muted">We list what things are actually made of, in plain language, on every product page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section team-section">
+  <div class="container">
+    <div class="section-head">
+      <h2>The people behind it</h2>
+    </div>
+    <div class="team-grid">
+      @for (member of team; track member.name) {
+        <div class="team-card">
+          <img [src]="member.photo" [alt]="member.name" />
+          <strong>{{ member.name }}</strong>
+          <span class="text-muted">{{ member.role }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <h2>Have a question before you order?</h2>
+    <a routerLink="/contact" class="btn btn-primary">Get in touch</a>
+  </div>
+</section>

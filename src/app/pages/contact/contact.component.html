@@ -1,0 +1,66 @@
+<section class="contact-hero">
+  <div class="container">
+    <span class="eyebrow">Get in touch</span>
+    <h1>We read every message</h1>
+    <p class="text-muted">Questions about an order, a product, or a return — send it over and we'll get back within one business day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <form class="contact-form" (submit)="onSubmit($event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" class="form-control" [(ngModel)]="form.name" name="name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" class="form-control" [(ngModel)]="form.email" name="email" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <select id="subject" class="form-control" [(ngModel)]="form.subject" name="subject">
+          <option>Order issue</option>
+          <option>Product question</option>
+          <option>Return or exchange</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" class="form-control" rows="6" [(ngModel)]="form.message" name="message" required></textarea>
+      </div>
+
+      @if (submitted) {
+        <p class="confirm-msg">Thanks — your message has been sent. We'll reply within one business day.</p>
+      }
+
+      <button type="submit" class="btn btn-primary">Send message</button>
+    </form>
+
+    <aside class="contact-info">
+      <div class="info-block">
+        <h3>Email</h3>
+        <p class="text-muted">support&#64;shophub.example</p>
+      </div>
+      <div class="info-block">
+        <h3>Phone</h3>
+        <p class="text-muted">+1 (800) 555-0192</p>
+        <p class="text-muted small">Mon–Fri, 9am–6pm CT</p>
+      </div>
+      <div class="info-block">
+        <h3>Office</h3>
+        <p class="text-muted">128 Harbor Street<br />Austin, TX 73301</p>
+      </div>
+      <div class="info-block">
+        <h3>Follow along</h3>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M23 4.5c-.8.4-1.7.6-2.6.8.9-.6 1.6-1.5 2-2.5-.9.5-1.9.9-2.9 1.1A4.2 4.2 0 0013 7.6c0 .4 0 .8.1 1.1C8.7 8.5 5 6.4 2.5 3.3c-.4.8-.6 1.6-.6 2.6 0 1.8.9 3.3 2.3 4.3-.8 0-1.6-.2-2.3-.6 0 2.5 1.8 4.6 4.1 5.1-.4.1-.9.2-1.4.2-.3 0-.7 0-1-.1.7 2.1 2.6 3.6 5 3.6-1.8 1.4-4.1 2.3-6.6 2.3-.4 0-.8 0-1.3-.1C2.6 22.4 5.5 23.3 8.6 23.3c10.3 0 15.9-8.5 15.9-15.9v-.7c1-.7 1.8-1.6 2.5-2.2z"/></svg></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

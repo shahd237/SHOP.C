@@ -1,0 +1,88 @@
+.auth-page {
+  min-height: calc(100vh - var(--header-h) - 200px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+  background: var(--paper-dim);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 36px 32px;
+}
+
+.logo {
+  display: block;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+h1 {
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.sub {
+  text-align: center;
+  font-size: 13.5px;
+  margin-bottom: 28px;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-soft);
+}
+
+.checkbox input {
+  width: 15px;
+  height: 15px;
+}
+
+.forgot {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.error {
+  background: #fdeceb;
+  color: var(--accent-dark);
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.alt-action {
+  text-align: center;
+  font-size: 13.5px;
+  margin-top: 22px;
+  color: var(--muted);
+}
+
+.alt-action a {
+  color: var(--accent);
+  font-weight: 600;
+}

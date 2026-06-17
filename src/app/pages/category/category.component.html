@@ -1,0 +1,84 @@
+<section class="cat-header">
+  <div class="container">
+    <p class="breadcrumb"><a routerLink="/">Home</a> / <span>{{ category?.name || 'Shop' }}</span></p>
+    <h1>{{ category?.name || 'All products' }}</h1>
+    <p class="text-muted">{{ filtered.length }} products</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container layout">
+    <aside class="filters">
+      <div class="filter-block">
+        <h3>Category</h3>
+        <ul>
+          @for (cat of allCategories; track cat.id) {
+            <li>
+              <a [routerLink]="['/category', cat.slug]" [class.active]="cat.slug === slug">
+                {{ cat.name }} <span class="text-muted">({{ cat.productCount }})</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="filter-block">
+        <h3>Price range</h3>
+        <div class="price-options">
+          @for (range of priceRanges; track range.label) {
+            <label class="radio-row">
+              <input type="radio" name="price" [checked]="selectedPriceRange === range.label" (change)="selectPriceRange(range)" />
+              {{ range.label }}
+            </label>
+          }
+        </div>
+      </div>
+
+      <div class="filter-block">
+        <h3>Rating</h3>
+        <div class="price-options">
+          @for (r of [4, 3]; track r) {
+            <label class="radio-row">
+              <input type="radio" name="rating" [checked]="minRating === r" (change)="selectRating(r)" />
+              {{ r }}★ &amp; up
+            </label>
+          }
+          <label class="radio-row">
+            <input type="radio" name="rating" [checked]="minRating === 0" (change)="selectRating(0)" />
+            All ratings
+          </label>
+        </div>
+      </div>
+
+      @if (hasActiveFilters()) {
+        <button class="btn btn-ghost btn-sm clear-btn" (click)="clearFilters()">Clear filters</button>
+      }
+    </aside>
+
+    <div class="results">
+      <div class="toolbar">
+        <span class="text-muted">Showing {{ filtered.length }} results</span>
+        <select class="form-control sort-select" [(ngModel)]="sortBy" (change)="applySort()">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to high</option>
+          <option value="price-desc">Price: High to low</option>
+          <option value="rating">Rating</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      @if (filtered.length) {
+        <div class="product-grid">
+          @for (p of filtered; track p.id) {
+            <app-product-card [product]="p" />
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>No products match these filters.</p>
+          <button class="btn btn-outline btn-sm" (click)="clearFilters()">Clear filters</button>
+        </div>
+      }
+    </div>
+  </div>
+</section>

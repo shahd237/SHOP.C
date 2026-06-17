@@ -1,0 +1,147 @@
+.cat-header {
+  background: var(--paper-dim);
+  border-bottom: 1px solid var(--line);
+  padding: 28px 0 32px;
+}
+
+.breadcrumb {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-transform: capitalize;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.cat-header h1 {
+  font-size: 30px;
+  text-transform: capitalize;
+  margin-bottom: 6px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 36px;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.filter-block h3 {
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.filter-block ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-block ul a {
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-transform: capitalize;
+}
+
+.filter-block ul a.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.filter-block ul a:hover {
+  color: var(--accent);
+}
+
+.price-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.radio-row input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+.clear-btn {
+  align-self: flex-start;
+  padding-left: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  font-size: 13.5px;
+}
+
+.sort-select {
+  width: auto;
+  padding: 9px 14px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+
+.empty-state p {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .filter-block {
+    min-width: 160px;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .sort-select {
+    width: 100%;
+  }
+}
